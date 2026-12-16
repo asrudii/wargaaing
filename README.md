@@ -1,5 +1,12 @@
 # eRTe — Sistem Informasi RT/RW
 
+![Lisensi: Nonkomersial](https://img.shields.io/badge/lisensi-nonkomersial-important)
+![Next.js](https://img.shields.io/badge/Next.js-16.3.1-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![Test](https://img.shields.io/badge/test-vitest-6da55f)
+![Data](https://img.shields.io/badge/data-Google%20Sheets-34a853)
+
+
 Aplikasi web untuk mengelola data **Rukun Tetangga**: data keluarga & warga,
 iuran kas, surat keterangan, pengaduan, donasi kegiatan, dan manajemen akun
 pengurus.
@@ -7,6 +14,28 @@ pengurus.
 Dibuat untuk dipakai RT di Indonesia dengan kondisi nyata: pengurus bukan orang
 teknis, perangkat seadanya, dan **tanpa server atau database yang perlu
 diurus**. Semua data disimpan di **Google Sheets** milik RT sendiri.
+
+**Source-available dengan lisensi nonkomersial** — gratis dipakai RT/RW dan organisasi
+nirlaba, tidak untuk penggunaan komersial. Lihat [Lisensi](#lisensi).
+
+## Tangkapan layar
+
+Halaman publik, bisa dicoba tanpa akun (dari demo yang berjalan di
+<https://dayamekar.vercel.app>):
+
+| Beranda | Panduan |
+|---|---|
+| ![Beranda](docs/screenshots/beranda.png) | ![Panduan](docs/screenshots/panduan.png) |
+
+Tampilan warga di HP:
+
+| Beranda | Formulir data keluarga |
+|---|---|
+| ![Beranda di HP](docs/screenshots/beranda-hp.png) | ![Formulir KK](docs/screenshots/formulir-kk.png) |
+
+Nama, logo, dan wilayah pada gambar mengikuti **branding tenant** — setiap RT/RW
+mengaturnya sendiri dari menu Pengaturan, tanpa menyentuh kode.
+
 
 ## Kenapa Google Sheets?
 
