@@ -1,0 +1,103 @@
+name: Typecheck
+
+# Gerbang tipe. Dua kali build Vercel mati karena "Cannot find name ..."
+# (simbol dipakai tanpa impor / lupa destructure): 487ade8 lalu f45b421.
+# `next build` menjalankan type-check, jadi satu error TS = deployment gagal.
+# Job ini menangkapnya SEBELUM masuk master, bukan setelah Vercel merah.
+#
+# `typecheck` = gerbang WAJIB.
+# `lint-test`  = informatif saja. Master saat ini TIDAK bersih (15 error Biome,
+#                5 test gagal), jadi jangan dijadikan wajib sebelum dibersihkan.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: typecheck-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: Tipe (wajib)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Gerbang registry. Lockfile yang memuat URL mirror internal membuat
+      # `npm ci` gagal ENOTFOUND — di runner ini maupun di Vercel — dan
+      # gejalanya menyesatkan (tampak seperti error tipe). Gagalkan di sini,
+      # dengan URL pelakunya, sebelum build apa pun jalan.
+      - name: Lockfile pakai registry publik (wajib)
+        run: |
+          bad=$(python3 -c "import json;print('\n'.join(sorted({m['resolved'] for m in json.load(open('package-lock.json')).get('packages',{}).values() if m.get('resolved') and 'registry.npmjs.org' not in m['resolved']})))")
+          if [ -n "$bad" ]; then
+            echo "::error::package-lock.json memuat URL registry NON-publik -> npm ci gagal ENOTFOUND, deploy mati."
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: seluruh 'resolved' memakai registry.npmjs.org"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      # next-env.d.ts mengimpor tipe rute dari `.next/...` yang dihasilkan
+      # `next typegen`. Tanpa langkah ini `tsc --noEmit` gagal karena tipe
+      # belum digenerate — bukan karena kode.
+      - name: Generate tipe rute Next
+        run: npx next typegen
+
+      - name: Type-check (tsc --noEmit)
+        run: npx tsc --noEmit
+
+  lint-test:
+    name: Lint & test (informatif)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Gerbang registry. Lockfile yang memuat URL mirror internal membuat
+      # `npm ci` gagal ENOTFOUND — di runner ini maupun di Vercel — dan
+      # gejalanya menyesatkan (tampak seperti error tipe). Gagalkan di sini,
+      # dengan URL pelakunya, sebelum build apa pun jalan.
+      - name: Lockfile pakai registry publik (wajib)
+        run: |
+          bad=$(python3 -c "import json;print('\n'.join(sorted({m['resolved'] for m in json.load(open('package-lock.json')).get('packages',{}).values() if m.get('resolved') and 'registry.npmjs.org' not in m['resolved']})))")
+          if [ -n "$bad" ]; then
+            echo "::error::package-lock.json memuat URL registry NON-publik -> npm ci gagal ENOTFOUND, deploy mati."
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: seluruh 'resolved' memakai registry.npmjs.org"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      # continue-on-error: master saat ini memang belum bersih. Job ini hanya
+      # melaporkan, tidak memblokir. Hapus continue-on-error setelah utang
+      # Biome/test dibersihkan, supaya ikut jadi gerbang.
+      - name: Lint (Biome)
+        continue-on-error: true
+        run: npx biome check .
+
+      - name: Test (vitest)
+        continue-on-error: true
+        run: npx vitest run

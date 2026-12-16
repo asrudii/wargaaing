@@ -1,0 +1,21 @@
+#!/bin/sh
+# Gerbang tipe sebelum push.
+#
+# `next build` menjalankan type-check, jadi satu error TS = deployment Vercel
+# gagal (pernah terjadi dua kali: 487ade8 lalu f45b421 — "Cannot find name ...").
+# CI juga menjalankan ini; hook ini cuma memberi umpan balik lebih cepat,
+# sebelum commit buruk menempuh perjalanan ke remote.
+#
+# Dipasang otomatis lewat `npm install`/`npm ci` (script "prepare").
+# Pasang manual:  git config core.hooksPath .githooks
+# Lewati sekali:  git push --no-verify
+set -e
+
+if [ ! -d node_modules ]; then
+	echo "pre-push: node_modules tidak ada — lewati typecheck (jalankan 'npm ci' dulu)."
+	exit 0
+fi
+
+echo "pre-push: typecheck (next typegen + tsc --noEmit)..."
+npm run --silent typecheck
+echo "pre-push: tipe bersih."
