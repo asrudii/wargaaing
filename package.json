@@ -1,5 +1,5 @@
 {
-	"name": "erte",
+	"name": "wargaaing",
 	"version": "0.1.0",
 	"private": true,
 	"license": "PolyForm-Noncommercial-1.0.0",
@@ -12,7 +12,7 @@
 		"format": "biome format --write .",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"init-sheet": "JITI_ALIAS='{\"@\":\"/home/ubuntu/erte/src\"}' node --env-file=.env ./node_modules/jiti/lib/jiti-cli.mjs scripts/init-sheet.ts",
+		"init-sheet": "node --env-file=.env scripts/run-init-sheet.mjs",
 		"tambah-rt": "node --env-file=.env scripts/tambah-rt.mjs",
 		"cek-target": "node --env-file=.env scripts/cek-target.mjs",
 		"bersihkan-target": "node --env-file=.env scripts/bersihkan-target.mjs",
@@ -56,6 +56,7 @@
 		"@types/node": "^20",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
+		"jiti": "^2.7.0",
 		"tailwindcss": "^4",
 		"typescript": "^5",
 		"vitest": "^4.1.10"

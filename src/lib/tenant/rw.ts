@@ -80,34 +80,24 @@ export async function cakupanWarga(
 	rwAkun: string,
 	slug = "",
 ): Promise<Tenant[]> {
-	const semua = await listTenants();
-	const wilayah =
-		role === "superadmin"
-			? semua
-			: role === "rw"
-				? semua.filter((t) => t.rw.trim() === rwAkun.trim())
-				: [];
-	// `_rw`/`_all`/kosong = seluruh wilayah (default rw). Slug lain = satu RT.
-	if (!slug || slug === ALL_SLUG || slug === RW_SLUG) return wilayah;
-	return wilayah.filter((t) => t.idRt === slug);
+	const wilayah = await wilayahWarga(role, rwAkun);
+	return pilihRtWilayah(wilayah, slug);
 }
 
-/**
- * `true` kalau akun `rw` ini punya wilayah sama sekali.
- *
- * Dipakai untuk memisahkan dua keadaan yang gampang tertukar:
- * - wilayah akun TIDAK terdefinisi → 403 `RW_TAK_TERDEFINISI` (salah konfigurasi)
- * - wilayah ada, tapi switcher memilih RT di luar wilayah → daftar kosong
- *
- * Keduanya menghasilkan `cakupan` kosong; hanya yang pertama yang salah.
- */
-export async function rwPunyaWilayah(
+/** Wilayah akun sebelum pilihan pengguna. RW tanpa wilayah harus ditolak. */
+export async function wilayahWarga(
+	role: Role | undefined,
 	rwAkun: string,
-): Promise<boolean> {
-	const nilai = rwAkun.trim();
-	if (!nilai) return false;
-	const semua = await listTenants();
-	return semua.some((t) => t.rw.trim() === nilai);
+): Promise<Tenant[]> {
+	if (role === "superadmin") return listTenants();
+	const rw = rwAkun.trim();
+	if (role !== "rw" || !rw) return [];
+	return (await listTenants()).filter((t) => t.rw.trim() === rw);
+}
+
+export function pilihRtWilayah(wilayah: Tenant[], slug: string): Tenant[] {
+	if (!slug || slug === ALL_SLUG || slug === RW_SLUG) return wilayah;
+	return wilayah.filter((t) => t.idRt === slug);
 }
 
 /**

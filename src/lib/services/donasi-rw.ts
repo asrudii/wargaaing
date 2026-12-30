@@ -113,7 +113,7 @@ export async function ambilKontribusiRwMana(idKontribusi: string) {
 		const donasi = (await getAllOpsional(TAB_DONASI)).find(
 			(d) => d.id_donasi === row.id_donasi,
 		);
-		if (!donasi || !donasi.id_rt.startsWith("rw:")) return null;
+		if (!donasi?.id_rt.startsWith("rw:")) return null;
 		return { row: { ...row, id_rt: donasi.id_rt } };
 	});
 }

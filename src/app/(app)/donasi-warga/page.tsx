@@ -68,11 +68,14 @@ export default async function DonasiWargaPage() {
 						{rw ? (
 							<>
 								Donasi untuk kegiatan di wilayah RW-mu, mis. 17 Agustus atau
-								perbaikan masjid. Uang donasi dicatat terpisah dari kas.
-								Donasi RT tetap privat per RT dan tidak tampil di sini.
+								perbaikan masjid. Uang donasi dicatat terpisah dari kas. Donasi
+								RT tetap privat per RT dan tidak tampil di sini.
 							</>
 						) : (
-							<>Kegiatan yang sedang mengumpulkan donasi di RT ini. Uang donasi dicatat terpisah dari kas RT.</>
+							<>
+								Kegiatan yang sedang mengumpulkan donasi di RT ini. Uang donasi
+								dicatat terpisah dari kas RT.
+							</>
 						)}
 					</p>
 				</div>

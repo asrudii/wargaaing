@@ -1,5 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
-import { NextResponse } from "next/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
  * UJI NYATA jalur publik dokumen (Udi 2026-09-28).
@@ -108,7 +107,6 @@ vi.mock("@/lib/tenant/resolve", async (importOriginal) => ({
  * dan RT 01/02 memang ada di sheet uji.
  */
 
-
 const { GET } = await import("@/app/api/v1/dokumen/route");
 
 const judul = async (url: string) => {
@@ -120,7 +118,10 @@ const judul = async (url: string) => {
 	const b = JSON.parse(teks) as {
 		data: { dokumen: Array<{ judul: string }> } | null;
 	};
-	return { status: r.status, judul: (b.data?.dokumen ?? []).map((d) => d.judul) };
+	return {
+		status: r.status,
+		judul: (b.data?.dokumen ?? []).map((d) => d.judul),
+	};
 };
 
 describe("GET /api/v1/dokumen — jalur PUBLIK (tanpa akun)", () => {

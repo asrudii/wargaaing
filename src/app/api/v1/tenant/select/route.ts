@@ -74,9 +74,7 @@ export async function POST(req: Request) {
 	if (peran === "rw") {
 		const wilayah = rwAkunSesi(session.user);
 		const daftar = await listTenants();
-		const milik = wilayah
-			? daftar.filter((x) => x.rw.trim() === wilayah)
-			: [];
+		const milik = wilayah ? daftar.filter((x) => x.rw.trim() === wilayah) : [];
 		if (!milik.some((x) => x.idRt === t.idRt)) {
 			return NextResponse.json(
 				{ error: `RT "${rt}" tidak ada di wilayah kamu.` },
@@ -96,7 +94,8 @@ export async function DELETE() {
 		return NextResponse.json({ error: "Tidak masuk." }, { status: 401 });
 	}
 	const peran = session.user.role;
-	const boleh = (peran === "superadmin" && !session.user.idRt) || peran === "rw";
+	const boleh =
+		(peran === "superadmin" && !session.user.idRt) || peran === "rw";
 	if (!boleh) {
 		return NextResponse.json({ error: "Tidak perlu." }, { status: 403 });
 	}

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { KasDirectory } from "@/components/kas/kas-directory";

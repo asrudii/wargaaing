@@ -11,13 +11,32 @@
 import { describe, expect, it, vi } from "vitest";
 
 const registry = [
-	{ idRt: "01", namaRt: "RT 01 Cikalong", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_01" },
-	{ idRt: "02", namaRt: "RT 02 Cikalong", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_02" },
-	{ idRt: "05", namaRt: "RT 05 Cikalong", rw: "03", kelurahan: "Cikalong", spreadsheetId: "SHEET_05" },
+	{
+		idRt: "01",
+		namaRt: "RT 01 Cikalong",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_01",
+	},
+	{
+		idRt: "02",
+		namaRt: "RT 02 Cikalong",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_02",
+	},
+	{
+		idRt: "05",
+		namaRt: "RT 05 Cikalong",
+		rw: "03",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_05",
+	},
 ];
 
 vi.mock("@/lib/config", async () => {
-	const a = await vi.importActual<typeof import("@/lib/config")>("@/lib/config");
+	const a =
+		await vi.importActual<typeof import("@/lib/config")>("@/lib/config");
 	return {
 		...a,
 		env: {
@@ -30,35 +49,46 @@ vi.mock("@/lib/config", async () => {
 });
 
 vi.mock("@/lib/tenant/registry", async () => {
-	const a = await vi.importActual<typeof import("@/lib/tenant/registry")>("@/lib/tenant/registry");
+	const a = await vi.importActual<typeof import("@/lib/tenant/registry")>(
+		"@/lib/tenant/registry",
+	);
 	return {
 		...a,
 		listTenants: async () => registry,
-		findTenant: async (id: string) => registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
+		findTenant: async (id: string) =>
+			registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
 	};
 });
 
-let sesi: { idRt: string | null; role: string; status?: string } = { idRt: "01", role: "rw" };
+let sesi: { idRt: string | null; role: string; status?: string } = {
+	idRt: "01",
+	role: "rw",
+};
 vi.mock("@/lib/auth", () => ({
 	auth: async () => (sesi ? { user: { status: "aktif", ...sesi } } : null),
 }));
 
 let cookieRt = "";
 vi.mock("next/headers", () => ({
-	headers: async () => new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
-	cookies: async () => ({ get: () => (cookieRt ? { value: cookieRt } : undefined) }),
+	headers: async () =>
+		new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
+	cookies: async () => ({
+		get: () => (cookieRt ? { value: cookieRt } : undefined),
+	}),
 }));
 
 // Isi data per RT: RT 01 = 3 KK, RT 02 = 2 KK, RT 05 = 9 KK. Kalau filter
 // bekerja, angka ini BEDA dan hanya berisi RT yang boleh dilihat.
-const dataPerRt: Record<string, { totalKk: number; totalWarga: number }> = {
+const _dataPerRt: Record<string, { totalKk: number; totalWarga: number }> = {
 	SHEET_01: { totalKk: 3, totalWarga: 7 },
 	SHEET_02: { totalKk: 2, totalWarga: 5 },
 	SHEET_05: { totalKk: 9, totalWarga: 21 },
 };
 
 vi.mock("@/lib/tenant/context", async () => {
-	const a = await vi.importActual<typeof import("@/lib/tenant/context")>("@/lib/tenant/context");
+	const a = await vi.importActual<typeof import("@/lib/tenant/context")>(
+		"@/lib/tenant/context",
+	);
 	return a;
 });
 

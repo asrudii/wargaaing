@@ -32,9 +32,7 @@ export async function GET() {
 	// di RW lain. Ini keluhan pemilik produk: "rw masih belum bisa filter per rt".
 	if (session.user.role === "rw") {
 		const wilayah = rwAkunSesi(session.user);
-		const milik = wilayah
-			? daftar.filter((x) => x.rw.trim() === wilayah)
-			: [];
+		const milik = wilayah ? daftar.filter((x) => x.rw.trim() === wilayah) : [];
 		const { cookies } = await import("next/headers");
 		const sel = (await cookies()).get("selected_rt")?.value?.trim() ?? "";
 		// Slug apa pun di luar wilayah diabaikan → jatuh ke "seluruh wilayah".
@@ -66,7 +64,13 @@ export async function GET() {
 			data: {
 				selected: t ? { id_rt: t.idRt, nama_rt: t.namaRt, rw: t.rw } : null,
 				selectedRaw: idRt,
-				rt: [{ id_rt: t?.idRt ?? idRt, nama_rt: t?.namaRt ?? idRt, rw: t?.rw ?? "" }],
+				rt: [
+					{
+						id_rt: t?.idRt ?? idRt,
+						nama_rt: t?.namaRt ?? idRt,
+						rw: t?.rw ?? "",
+					},
+				],
 				locked: true,
 			},
 			error: null,

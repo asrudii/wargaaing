@@ -10,15 +10,12 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { auth } from "@/lib/auth";
-import { bolehFiturWarga, isPengurus } from "@/lib/auth/roles";
+import { bolehFiturWarga } from "@/lib/auth/roles";
 
 export default async function SettingsPage() {
 	const session = await auth();
 	if (!session?.user) redirect("/masuk");
 	const superadmin = session.user.role === "superadmin";
-	// `rw` (Ketua RW) ikut dihitung pengurus untuk keperluan donasi walau
-	// sengaja bukan anggota `PENGURUS` — dia tetap pengurus di mata warga.
-	const pengurus = isPengurus(session.user.role) || session.user.role === "rw";
 	// Form AI menyimpan setelan per-akun DI DALAM RT sesi. `rw` tak punya
 	// `id_rt` sama sekali, jadi formnya bukan "ditolak" — memang tak bisa
 	// disimpan (rutenya melempar tanpa RT). Tapi kartu "Tentang aplikasi" dan
@@ -53,8 +50,8 @@ export default async function SettingsPage() {
 				<CardHeader>
 					<CardTitle>Tentang aplikasi</CardTitle>
 					<CardDescription>
-						Wargaaing adalah aplikasi sumber terbuka. Datanya tersimpan di
-						Google Sheets milik RT/RW masing-masing, bukan di server kami.
+						Wargaaing dapat digunakan gratis untuk keperluan nonkomersial. Data
+						tersimpan di Google Sheets milik RT/RW masing-masing.
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-3">

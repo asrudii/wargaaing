@@ -1,4 +1,4 @@
-# eRTe — Sistem Informasi RT/RW
+# Wargaaing — Sistem Informasi RT/RW
 
 ![Lisensi: Nonkomersial](https://img.shields.io/badge/lisensi-nonkomersial-important)
 ![Next.js](https://img.shields.io/badge/Next.js-16.3.1-black)
@@ -7,13 +7,9 @@
 ![Data](https://img.shields.io/badge/data-Google%20Sheets-34a853)
 
 
-Aplikasi web untuk mengelola data **Rukun Tetangga**: data keluarga & warga,
-iuran kas, surat keterangan, pengaduan, donasi kegiatan, dan manajemen akun
-pengurus.
+Wargaaing membantu warga mengajukan surat pengantar dari HP. Data diri terisi otomatis dari Kartu Keluarga yang sudah diverifikasi. Setelah pengurus menyetujui permohonan, warga bisa mencetak surat bernomor untuk ditandatangani dan dicap.
 
-Dibuat untuk dipakai RT di Indonesia dengan kondisi nyata: pengurus bukan orang
-teknis, perangkat seadanya, dan **tanpa server atau database yang perlu
-diurus**. Semua data disimpan di **Google Sheets** milik RT sendiri.
+Pengurus RT/RW juga bisa mengelola data warga, iuran, kas, pengaduan, dan donasi. Data tersimpan di Google Sheets milik RT/RW.
 
 **Source-available dengan lisensi nonkomersial** — gratis dipakai RT/RW dan organisasi
 nirlaba, tidak untuk penggunaan komersial. Lihat [Lisensi](#lisensi).
@@ -21,7 +17,7 @@ nirlaba, tidak untuk penggunaan komersial. Lihat [Lisensi](#lisensi).
 ## Tangkapan layar
 
 Halaman publik, bisa dicoba tanpa akun (dari demo yang berjalan di
-<https://dayamekar.vercel.app>):
+<https://wargaaing.asrud.my.id>):
 
 | Beranda | Panduan |
 |---|---|
@@ -100,6 +96,7 @@ Setiap variabel sudah dijelaskan di `.env.example`. Yang **wajib**:
 |---|---|
 | `AUTH_SECRET` | `openssl rand -base64 32` |
 | `AUTH_URL` | `http://localhost:3000` |
+| `NEXT_PUBLIC_BASE_URL` | Gunakan `http://localhost:3000` saat pengembangan. Sebelum build produksi, isi dengan URL HTTPS aplikasi tanpa garis miring di akhir agar QR surat dan tautan notifikasi mengarah ke domain yang benar. |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | dari OAuth client |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `...@....iam.gserviceaccount.com` |
 | `GOOGLE_PRIVATE_KEY_B64` | kunci privat, di-base64 |
@@ -135,7 +132,7 @@ Tab spreadsheet akan dibuat otomatis saat pertama dipakai.
 | `npm run lint` | Biome |
 | `npm run format` | rapikan format |
 | `npm run tambah-rt` | daftarkan RT baru (mode multi-RT) |
-| `npm run hapus-rt` | hapus RT dari registry |
+| `npm run init-sheet` | siapkan tab keluarga, warga, dan users yang belum ada |
 
 ## Dokumentasi
 
@@ -169,8 +166,8 @@ Ringkasnya:
 - **Boleh** memakai di lingkungan internal organisasi nirlaba
 - **Boleh** mempelajari, fork, mengubah, dan membagikannya
 - **Tidak boleh** dipakai untuk kegiatan komersial apa pun — termasuk
-  menawarkan versi hosted, berbayar maupun gratis
-- Nama **eRTe** dan logo/mereknya tidak termasuk dalam lisensi ini
+  menjual layanan hosting tanpa lisensi komersial
+- Nama **Wargaaing** dan logo/mereknya tidak termasuk dalam lisensi ini
 
 Ini **bukan** lisensi open source menurut definisi OSI — ini
 *source-available* dengan lisensi nonkomersial, dan itu disengaja: proyek ini

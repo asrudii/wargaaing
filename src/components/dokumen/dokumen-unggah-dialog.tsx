@@ -246,9 +246,7 @@ export function DokumenUnggahDialog({
 									<SelectItem value="publik">
 										Publik (siapa saja, tanpa akun)
 									</SelectItem>
-									<SelectItem value="warga">
-										Warga yang sudah masuk
-									</SelectItem>
+									<SelectItem value="warga">Warga yang sudah masuk</SelectItem>
 									<SelectItem value="pengurus">Pengurus saja</SelectItem>
 								</SelectContent>
 							</Select>

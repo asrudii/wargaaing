@@ -44,7 +44,8 @@ vi.mock("@/lib/sheets/repo", () => ({
 	findBy: async () => BARIS_SURAT,
 	getAll: async () => [BARIS_SURAT],
 	updateBy: async () => {},
-	appendReturningRow: async () => ({ ...BARIS_SURAT, nomor_surat: "X" }),
+	pastikanTab: async () => {},
+	appendReturningRow: async () => 2,
 }));
 
 vi.mock("@/lib/services/surat-nomor", async (orig) => {
@@ -52,7 +53,6 @@ vi.mock("@/lib/services/surat-nomor", async (orig) => {
 		(await (orig as () => Promise<Record<string, unknown>>)()) ?? {};
 	return {
 		...actual,
-		alokasiNomorUrut: async () => 1,
 		newKodeVerifikasi: () => "KODE",
 	};
 });
@@ -67,7 +67,7 @@ describe("putuskanSurat — nomor surat ikut RT tenant, bukan kolom baris", () =
 			{ status_surat: "DISETUJUI", catatan_pengurus: "" },
 			"x@y.test",
 		);
-		expect(hasil.nomor_surat).toContain("RT01-RW03");
+		expect(hasil.nomor_surat).toContain("001/RT01-RW03");
 		expect(hasil.nomor_surat).not.toContain("RT02");
 	});
 

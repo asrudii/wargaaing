@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { perluPilihRt, rtEfektif, type RtPilihan } from "./rt-logika";
+import { perluPilihRt, type RtPilihan, rtEfektif } from "./rt-logika";
 
 const satu: RtPilihan[] = [
 	{ id_rt: "01", nama_rt: "RT 01", rw: "03", kelurahan: "Cikalong" },

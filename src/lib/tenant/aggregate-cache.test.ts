@@ -26,7 +26,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mockGetAll = vi.fn();
 const mockGetAllOpsional = vi.fn();
 const mockRunWithTenant = vi.fn(
-	async (tenant: { idRt: string }, fn: () => Promise<unknown>) => fn(),
+	async (_tenant: { idRt: string }, fn: () => Promise<unknown>) => fn(),
 );
 
 vi.mock("@/lib/sheets/repo", () => ({
@@ -35,9 +35,7 @@ vi.mock("@/lib/sheets/repo", () => ({
 }));
 vi.mock("@/lib/tenant/context", () => ({
 	runWithTenant: (...a: unknown[]) =>
-		mockRunWithTenant(
-			...(a as [{ idRt: string }, () => Promise<unknown>]),
-		),
+		mockRunWithTenant(...(a as [{ idRt: string }, () => Promise<unknown>])),
 }));
 vi.mock("@/lib/tenant/registry", () => ({
 	listTenants: vi.fn(),
@@ -51,8 +49,20 @@ import { invalidate } from "@/lib/cache";
 import { aggregateFlat, invalidateAgregat } from "@/lib/tenant/aggregate";
 
 const DUA_RT = [
-	{ idRt: "01", namaRt: "RT 01", rw: "03", kelurahan: "Cikalong", spreadsheetId: "s1" },
-	{ idRt: "02", namaRt: "RT 02", rw: "03", kelurahan: "Cikalong", spreadsheetId: "s2" },
+	{
+		idRt: "01",
+		namaRt: "RT 01",
+		rw: "03",
+		kelurahan: "Cikalong",
+		spreadsheetId: "s1",
+	},
+	{
+		idRt: "02",
+		namaRt: "RT 02",
+		rw: "03",
+		kelurahan: "Cikalong",
+		spreadsheetId: "s2",
+	},
 ];
 
 beforeEach(async () => {

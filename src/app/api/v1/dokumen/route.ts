@@ -9,27 +9,23 @@ import {
 	EKSTENSI_TIPE,
 	MAKS_DOKUMEN_PER_RT,
 	MAKS_UKURAN_BERKAS,
-	terlihatTanpaAkun,
 	TIPE_DIIZINKAN,
+	terlihatTanpaAkun,
 	tipeDariMagicBytes,
 } from "@/lib/schemas/dokumen";
 import {
 	catatDokumen,
-	getDokumen,
 	kePublik,
 	listDokumen,
-	nonaktifkanDokumen,
 	nonaktifkanDokumenSemuaRt,
-	totalUkuranSemuaRt,
 	totalUkuranDari,
+	totalUkuranSemuaRt,
 } from "@/lib/services/dokumen";
 import { kunciObjek, simpanPut, simpanSiap } from "@/lib/simpan/client";
 import { isAggregateMode } from "@/lib/tenant/active";
 import { currentTenant } from "@/lib/tenant/context";
 import { publicRouteLintasRt } from "@/lib/tenant/public-route";
-import {
-	withSessionTenant,
-} from "@/lib/tenant/resolve";
+import { withSessionTenant } from "@/lib/tenant/resolve";
 
 export const runtime = "nodejs";
 
@@ -48,7 +44,11 @@ function saringPublik<T extends { visibilitas: string }>(semua: T[]): T[] {
 }
 
 /** Kuota untuk jalur publik — tamu tak perlu tahu angka asli RT. */
-const kuotaNol = () => ({ jumlah: 0, bytes: 0, maksJumlah: MAKS_DOKUMEN_PER_RT });
+const kuotaNol = () => ({
+	jumlah: 0,
+	bytes: 0,
+	maksJumlah: MAKS_DOKUMEN_PER_RT,
+});
 
 /**
  * GET /api/v1/dokumen — daftar dokumen RT yang sedang dilayani.
@@ -63,7 +63,7 @@ const kuotaNol = () => ({ jumlah: 0, bytes: 0, maksJumlah: MAKS_DOKUMEN_PER_RT }
  * AggregateModeError → 422 "Pilih RT spesifik..." untuk superadmin, dan itu
  * yang terasa seperti "filter per RT" bagi pengurus.
  */
-export async function GET(req: Request) {
+export async function GET(_req: Request) {
 	const session = await auth();
 	// TANPA SESI: hanya dokumen `publik`.
 	//
@@ -381,8 +381,7 @@ export async function DELETE(req: Request) {
 		// pun. Tidak ada lagi "RT spesifik" maupun pencarian RT pemilik baris,
 		// karena tab `dokumen` sekarang GLOBAL di sheet management.
 		const terhapus = await nonaktifkanDokumenSemuaRt(id);
-		if (!terhapus)
-			return err("TIDAK_DITEMUKAN", "Dokumen tidak ada.", 404);
+		if (!terhapus) return err("TIDAK_DITEMUKAN", "Dokumen tidak ada.", 404);
 		return NextResponse.json({ data: { idDokumen: id }, error: null });
 	});
 }

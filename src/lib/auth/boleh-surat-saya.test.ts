@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bolehSuratSaya, isPengurus, bolehFiturWarga } from "@/lib/auth/roles";
+import { bolehFiturWarga, bolehSuratSaya, isPengurus } from "@/lib/auth/roles";
 
 /**
  * "Pengurus ngga usah ada fitur ajukan surat, pengurus hanya manage surat.

@@ -29,8 +29,8 @@ const sesiAktif = (role: string, idRt: string | null, status = "aktif") => {
 	sesi = { email: `${role}@x.test`, role, idRt, status };
 };
 
-let rwEnv = "03";
-const asliRw = process.env.NEXT_PUBLIC_RW;
+const rwEnv = "03";
+const _asliRw = process.env.NEXT_PUBLIC_RW;
 // `rwAkunSesi` membaca env build-time (PRD §8 no.1: kolom `rw` per akun belum
 // ada di sheet produksi). Satu deployment = satu RW, jadi test menyetelnya.
 process.env.NEXT_PUBLIC_RW = rwEnv;
@@ -40,28 +40,47 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 vi.mock("@/lib/auth/roles", async () => {
-	const asli = await vi.importActual<typeof import("@/lib/auth/roles")>(
-		"@/lib/auth/roles",
-	);
+	const asli =
+		await vi.importActual<typeof import("@/lib/auth/roles")>(
+			"@/lib/auth/roles",
+		);
 	return asli;
 });
 
 // Registry: RW 03 = RT 01, RT 02 · RW 04 = RT 05 (tetangga yang harus tertutup).
 vi.mock("@/lib/tenant/registry", () => {
 	const TENANT = [
-		{ idRt: "01", namaRt: "RT 01", rw: "03", kelurahan: "X", spreadsheetId: "s01" },
-		{ idRt: "02", namaRt: "RT 02", rw: "03", kelurahan: "X", spreadsheetId: "s02" },
-		{ idRt: "05", namaRt: "RT 05", rw: "04", kelurahan: "X", spreadsheetId: "s05" },
+		{
+			idRt: "01",
+			namaRt: "RT 01",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s01",
+		},
+		{
+			idRt: "02",
+			namaRt: "RT 02",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s02",
+		},
+		{
+			idRt: "05",
+			namaRt: "RT 05",
+			rw: "04",
+			kelurahan: "X",
+			spreadsheetId: "s05",
+		},
 	];
 	return {
-		listTenants: async () => TENANT,
+		listTenants: vi.fn(async () => TENANT),
 		findTenant: async (id: string) => TENANT.find((t) => t.idRt === id),
 		fallbackTenant: () => TENANT[0],
 	};
 });
 
 // aggregateFlat dipanggil dengan cakupan; catat argumennya supaya bisa diperiksa.
-let rtDiminta: unknown = undefined;
+let rtDiminta: unknown;
 vi.mock("@/lib/tenant/aggregate", () => ({
 	aggregateFlat: async (tab: string, daftarRt?: Array<{ idRt: string }>) => {
 		rtDiminta = daftarRt;
@@ -106,9 +125,7 @@ vi.mock("@/lib/services/keluarga", async () => {
 	);
 	return {
 		...asli,
-		listWarga: async () => [
-			{ nama_lengkap: "SENDIRI", _id_rt: undefined },
-		],
+		listWarga: async () => [{ nama_lengkap: "SENDIRI", _id_rt: undefined }],
 		listKeluarga: async () => [{ no_kk: "SENDIRI" }],
 	};
 });
@@ -123,6 +140,7 @@ vi.mock("@/lib/tenant/active", () => ({
 
 let slugTerpilih = "";
 
+const { listTenants } = await import("@/lib/tenant/registry");
 const { GET: getWarga } = await import("@/app/api/v1/warga/route");
 const { GET: getKeluarga } = await import("@/app/api/v1/keluarga/route");
 
@@ -190,9 +208,9 @@ describe("rw — agregat data warga (warga & keluarga)", () => {
 		rtDiminta = "BELUM";
 		const res = await panggil(getWarga);
 		const body = await res.json();
-		expect(body.data.map((r: { nama_lengkap: string }) => r.nama_lengkap)).toEqual([
-			"SENDIRI",
-		]);
+		expect(
+			body.data.map((r: { nama_lengkap: string }) => r.nama_lengkap),
+		).toEqual(["SENDIRI"]);
 		expect(rtDiminta).toBe("BELUM");
 	});
 
@@ -274,5 +292,39 @@ describe("rw — switcher RT (filter per RT)", () => {
 		slugTerpilih = "01";
 		const body = await (await panggil(getWarga)).json();
 		expect(body.data.map((r: { _id_rt: string }) => r._id_rt)).toEqual(["01"]);
+	});
+});
+
+describe.each([
+	["warga", getWarga],
+	["keluarga", getKeluarga],
+] as const)("biaya baca %s", (_tab, get) => {
+	it("menyaring sebelum membaca dan hanya mengambil registry sekali", async () => {
+		sesiAktif("rw", null);
+		slugTerpilih = "_rw";
+		vi.mocked(listTenants).mockClear();
+		rtDiminta = undefined;
+		const res = await panggil(get, "filter_rt=02");
+		expect((await res.json()).data).toMatchObject([
+			{ _id_rt: "02", _nama_rt: "RT 02" },
+		]);
+		expect(rtDiminta).toMatchObject([{ idRt: "02" }]);
+		expect(listTenants).toHaveBeenCalledTimes(1);
+	});
+	it("filter yang bertentangan dengan switcher tidak membaca data", async () => {
+		sesiAktif("rw", null);
+		slugTerpilih = "01";
+		rtDiminta = undefined;
+		const res = await panggil(get, "filter_rt=02");
+		expect(res.status).toBe(200);
+		expect((await res.json()).data).toEqual([]);
+		expect(rtDiminta).toBeUndefined();
+	});
+	it("pengurus satu RT tidak butuh daftar wilayah", async () => {
+		sesiAktif("ketua", "01");
+		slugTerpilih = "";
+		vi.mocked(listTenants).mockClear();
+		expect((await panggil(get)).status).toBe(200);
+		expect(listTenants).not.toHaveBeenCalled();
 	});
 });

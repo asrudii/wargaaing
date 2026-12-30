@@ -13,8 +13,12 @@ import { describe, expect, it, vi } from "vitest";
  *    registry.
  */
 
-let sesi: { email: string; role: string; idRt: string | null; status: string } | null =
-	null;
+let sesi: {
+	email: string;
+	role: string;
+	idRt: string | null;
+	status: string;
+} | null = null;
 const sesiAktif = (role: string, idRt: string | null, status = "aktif") => {
 	sesi = { email: `${role}@x.test`, role, idRt, status };
 };
@@ -27,9 +31,27 @@ vi.mock("@/lib/auth", () => ({
 
 vi.mock("@/lib/tenant/registry", () => {
 	const TENANT = [
-		{ idRt: "01", namaRt: "RT 01", rw: "03", kelurahan: "X", spreadsheetId: "s01" },
-		{ idRt: "02", namaRt: "RT 02", rw: "03", kelurahan: "X", spreadsheetId: "s02" },
-		{ idRt: "05", namaRt: "RT 05", rw: "04", kelurahan: "X", spreadsheetId: "s05" },
+		{
+			idRt: "01",
+			namaRt: "RT 01",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s01",
+		},
+		{
+			idRt: "02",
+			namaRt: "RT 02",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s02",
+		},
+		{
+			idRt: "05",
+			namaRt: "RT 05",
+			rw: "04",
+			kelurahan: "X",
+			spreadsheetId: "s05",
+		},
 	];
 	return {
 		listTenants: async () => TENANT,

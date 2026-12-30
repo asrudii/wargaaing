@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Peringatan } from "@/components/shared/state";
 

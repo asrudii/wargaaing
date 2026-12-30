@@ -1,3 +1,4 @@
+import { kelompokUsia } from "@/lib/services/filter-warga";
 import { listKeluarga, listWarga } from "@/lib/services/keluarga";
 import { STATUS } from "@/lib/services/status";
 import type { Row } from "@/lib/sheets/repo";
@@ -15,8 +16,6 @@ export type Ringkasan = {
 	menungguVerifikasi: number;
 	belumDiperbarui: number;
 };
-
-/** Age in whole years — re-exported from utils (client-safe). */
 
 const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -36,42 +35,33 @@ export function susunRingkasan(
 	warga: Row[],
 	now: Date = new Date(),
 ): Ringkasan {
-	const keluargaTerverifikasi = keluarga.filter(
-		(k) => k.status_verifikasi === STATUS.TERVERIFIKASI,
-	);
-	const wargaTerverifikasi = warga.filter(
-		(w) => w.status_verifikasi === STATUS.TERVERIFIKASI,
-	);
+	let totalKk = 0;
+	let menungguVerifikasi = 0;
+	let belumDiperbarui = 0;
+	const batas = now.getTime() - YEAR_MS;
+	for (const k of keluarga) {
+		if (k.status_verifikasi === STATUS.MENUNGGU) menungguVerifikasi++;
+		if (k.status_verifikasi !== STATUS.TERVERIFIKASI) continue;
+		totalKk++;
+		if (Date.parse(k.diperbarui_pada) < batas) belumDiperbarui++;
+	}
 
+	let totalWarga = 0;
 	const usia = { balita: 0, anak: 0, dewasa: 0, lansia: 0 };
 	let lakiLaki = 0;
 	let perempuan = 0;
-	for (const w of wargaTerverifikasi) {
+	for (const w of warga) {
+		if (w.status_verifikasi !== STATUS.TERVERIFIKASI) continue;
+		totalWarga++;
 		if (w.jenis_kelamin === "Laki-laki") lakiLaki++;
 		else if (w.jenis_kelamin === "Perempuan") perempuan++;
-
 		const a = umur(w.tanggal_lahir, now);
-		if (a === null) continue;
-		if (a <= 5) usia.balita++;
-		else if (a <= 17) usia.anak++;
-		else if (a <= 59) usia.dewasa++;
-		else usia.lansia++;
+		if (a !== null) usia[kelompokUsia(a)]++;
 	}
 
-	const menungguVerifikasi = keluarga.filter(
-		(k) => k.status_verifikasi === STATUS.MENUNGGU,
-	).length;
-
-	// KK not touched in 12 months (§7.5) — mild, persistent pressure. Hanya
-	// dari register terverifikasi: KK yang baru masuk belum "telat diperbarui".
-	const belumDiperbarui = keluargaTerverifikasi.filter((k) => {
-		const t = new Date(k.diperbarui_pada);
-		return !Number.isNaN(t.getTime()) && now.getTime() - t.getTime() > YEAR_MS;
-	}).length;
-
 	return {
-		totalKk: keluargaTerverifikasi.length,
-		totalWarga: wargaTerverifikasi.length,
+		totalKk,
+		totalWarga,
 		lakiLaki,
 		perempuan,
 		usia,

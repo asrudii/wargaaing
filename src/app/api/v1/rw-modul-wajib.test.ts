@@ -14,13 +14,32 @@ import { describe, expect, it, vi } from "vitest";
  */
 
 const registry = [
-	{ idRt: "01", namaRt: "RT 01", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_01" },
-	{ idRt: "02", namaRt: "RT 02", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_02" },
-	{ idRt: "05", namaRt: "RT 05", rw: "03", kelurahan: "Cikalong", spreadsheetId: "SHEET_05" },
+	{
+		idRt: "01",
+		namaRt: "RT 01",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_01",
+	},
+	{
+		idRt: "02",
+		namaRt: "RT 02",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_02",
+	},
+	{
+		idRt: "05",
+		namaRt: "RT 05",
+		rw: "03",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_05",
+	},
 ];
 
 vi.mock("@/lib/config", async () => {
-	const a = await vi.importActual<typeof import("@/lib/config")>("@/lib/config");
+	const a =
+		await vi.importActual<typeof import("@/lib/config")>("@/lib/config");
 	return {
 		...a,
 		env: {
@@ -33,15 +52,21 @@ vi.mock("@/lib/config", async () => {
 });
 
 vi.mock("@/lib/tenant/registry", async () => {
-	const a = await vi.importActual<typeof import("@/lib/tenant/registry")>("@/lib/tenant/registry");
+	const a = await vi.importActual<typeof import("@/lib/tenant/registry")>(
+		"@/lib/tenant/registry",
+	);
 	return {
 		...a,
 		listTenants: async () => registry,
-		findTenant: async (id: string) => registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
+		findTenant: async (id: string) =>
+			registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
 	};
 });
 
-let sesi: { idRt: string | null; role: string; status?: string } = { idRt: "01", role: "rw" };
+let sesi: { idRt: string | null; role: string; status?: string } = {
+	idRt: "01",
+	role: "rw",
+};
 vi.mock("@/lib/auth", () => ({
 	auth: async () => (sesi ? { user: { status: "aktif", ...sesi } } : null),
 }));
@@ -55,7 +80,10 @@ vi.mock("next/headers", () => ({
 // aggregateFlat membaca `getAll` dari lapisan sheets — mock di situ supaya
 // tidak menyentuh kredensial Google sama sekali.
 vi.mock("@/lib/sheets/repo", async () => {
-	const a = await vi.importActual<typeof import("@/lib/sheets/repo")>("@/lib/sheets/repo");
+	const a =
+		await vi.importActual<typeof import("@/lib/sheets/repo")>(
+			"@/lib/sheets/repo",
+		);
 	return {
 		...a,
 		getAll: async () => [],
@@ -66,9 +94,13 @@ vi.mock("@/lib/services/surat", () => ({ listSurat: async () => [] }));
 vi.mock("@/lib/services/pengaduan", () => ({ listPengaduan: async () => [] }));
 vi.mock("@/lib/services/dashboard", () => ({
 	ringkasan: async () => ({
-		totalKk: 0, totalWarga: 0, lakiLaki: 0, perempuan: 0,
+		totalKk: 0,
+		totalWarga: 0,
+		lakiLaki: 0,
+		perempuan: 0,
 		usia: { balita: 0, anak: 0, dewasa: 0, lansia: 0 },
-		menungguVerifikasi: 0, belumDiperbarui: 0,
+		menungguVerifikasi: 0,
+		belumDiperbarui: 0,
 	}),
 }));
 

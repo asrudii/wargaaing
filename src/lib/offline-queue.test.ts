@@ -60,8 +60,18 @@ describe("offline-queue — tenant dikunci saat mengantre", () => {
 
 	it("mengantre dan menghitung", async () => {
 		const q = await import("./offline-queue");
-		q.enqueueSubmit({ endpoint: "/x", rt: "", payload: { a: 1 }, label: "KK 1" });
-		q.enqueueSubmit({ endpoint: "/x", rt: "", payload: { a: 2 }, label: "KK 2" });
+		q.enqueueSubmit({
+			endpoint: "/x",
+			rt: "",
+			payload: { a: 1 },
+			label: "KK 1",
+		});
+		q.enqueueSubmit({
+			endpoint: "/x",
+			rt: "",
+			payload: { a: 2 },
+			label: "KK 2",
+		});
 		expect(q.queueCount()).toBe(2);
 	});
 });
@@ -69,7 +79,12 @@ describe("offline-queue — tenant dikunci saat mengantre", () => {
 describe("offline-queue — flush", () => {
 	it("sukses: terkirim dan antrean dikosongkan", async () => {
 		const q = await import("./offline-queue");
-		q.enqueueSubmit({ endpoint: "/x", rt: "01", payload: { a: 1 }, label: "KK 1" });
+		q.enqueueSubmit({
+			endpoint: "/x",
+			rt: "01",
+			payload: { a: 1 },
+			label: "KK 1",
+		});
 		globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200 });
 		const hasil = await q.flushQueue();
 		expect(hasil.terkirim).toEqual(["KK 1"]);

@@ -86,7 +86,7 @@ describe("klaimWargaSchema (/lengkapi) — No. HP ketat tapi gaya bebas", () => 
 		expect(
 			klaimWargaSchema.safeParse({
 				...klaim,
-				no_hp: "abc!!@@##" + "8".repeat(250),
+				no_hp: `abc!!@@##${"8".repeat(250)}`,
 			}).success,
 		).toBe(false);
 	});

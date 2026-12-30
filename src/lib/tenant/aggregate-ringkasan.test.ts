@@ -17,7 +17,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/tenant/registry", () => ({ listTenants: vi.fn() }));
 // repo menarik googleapis yang tidak ada di VPS ini; aggregate hanya butuh tipe
 // `Row` + getAll/getAllOpsional, dan keduanya tidak dipanggil di test ini.
-vi.mock("@/lib/sheets/repo", () => ({ getAll: vi.fn(), getAllOpsional: vi.fn() }));
+vi.mock("@/lib/sheets/repo", () => ({
+	getAll: vi.fn(),
+	getAllOpsional: vi.fn(),
+}));
 
 const { listTenants } = await import("@/lib/tenant/registry");
 const { aggregateRingkasan } = await import("@/lib/tenant/aggregate");
@@ -32,7 +35,12 @@ const RT01 = {
 	kelurahan: "Cikalong",
 	spreadsheetId: "SHEET-RT-01",
 };
-const RT02 = { ...RT01, idRt: "02", namaRt: "RT 02", spreadsheetId: "SHEET-RT-02" };
+const RT02 = {
+	...RT01,
+	idRt: "02",
+	namaRt: "RT 02",
+	spreadsheetId: "SHEET-RT-02",
+};
 
 const KOSONG = {
 	totalKk: 0,

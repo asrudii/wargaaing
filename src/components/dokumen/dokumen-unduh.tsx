@@ -52,9 +52,7 @@ export function DokumenUnduh({
 		return (
 			<Kosong
 				ikon="berkas"
-				judul={
-					hanyaPublik ? "Belum ada dokumen publik." : "Belum ada dokumen."
-				}
+				judul={hanyaPublik ? "Belum ada dokumen publik." : "Belum ada dokumen."}
 				petunjuk={
 					hanyaPublik
 						? "Pengurus RT belum mengunggah berkas yang dibuka untuk umum."

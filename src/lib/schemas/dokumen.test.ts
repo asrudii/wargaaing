@@ -19,17 +19,21 @@ const bytes = (...b: number[]) => new Uint8Array(b);
 
 describe("tipeDariMagicBytes — tipe ditentukan dari ISI, bukan nama", () => {
 	it("mengenali PDF asli", () => {
-		expect(tipeDariMagicBytes(bytes(0x25, 0x50, 0x44, 0x46, 0x2d, 0x31))).toBe("application/pdf");
+		expect(tipeDariMagicBytes(bytes(0x25, 0x50, 0x44, 0x46, 0x2d, 0x31))).toBe(
+			"application/pdf",
+		);
 	});
 
 	it("mengenali JPEG", () => {
-		expect(tipeDariMagicBytes(bytes(0xff, 0xd8, 0xff, 0xe0))).toBe("image/jpeg");
+		expect(tipeDariMagicBytes(bytes(0xff, 0xd8, 0xff, 0xe0))).toBe(
+			"image/jpeg",
+		);
 	});
 
 	it("mengenali PNG", () => {
-		expect(tipeDariMagicBytes(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))).toBe(
-			"image/png",
-		);
+		expect(
+			tipeDariMagicBytes(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)),
+		).toBe("image/png");
 	});
 
 	it("MENOLAK .exe bernama .pdf (§7 aturan 8: ekstensi ganda)", () => {
@@ -42,7 +46,9 @@ describe("tipeDariMagicBytes — tipe ditentukan dari ISI, bukan nama", () => {
 	});
 
 	it("MENOLAK skrip teks polos", () => {
-		expect(tipeDariMagicBytes(new TextEncoder().encode("#!/bin/sh\nrm -rf /"))).toBeNull();
+		expect(
+			tipeDariMagicBytes(new TextEncoder().encode("#!/bin/sh\nrm -rf /")),
+		).toBeNull();
 	});
 
 	it("MENOLAK kepala kosong tanpa melempar", () => {
@@ -57,7 +63,9 @@ describe("bersihkanNamaBerkas — §7 aturan 3", () => {
 	});
 
 	it("membuang path traversal Windows", () => {
-		expect(bersihkanNamaBerkas("..\\..\\Windows\\system32\\evil.pdf")).toBe("evil.pdf");
+		expect(bersihkanNamaBerkas("..\\..\\Windows\\system32\\evil.pdf")).toBe(
+			"evil.pdf",
+		);
 	});
 
 	it("membuang karakter kendali dan kutip yang merusak header", () => {
@@ -67,7 +75,9 @@ describe("bersihkanNamaBerkas — §7 aturan 3", () => {
 	});
 
 	it("memotong nama yang kepanjangan", () => {
-		expect(bersihkanNamaBerkas("a".repeat(500)).length).toBeLessThanOrEqual(200);
+		expect(bersihkanNamaBerkas("a".repeat(500)).length).toBeLessThanOrEqual(
+			200,
+		);
 	});
 
 	it("memberi nama cadangan kalau hasilnya kosong", () => {
@@ -92,7 +102,11 @@ describe("batas dan allowlist", () => {
 	});
 
 	it("hanya PDF/JPG/PNG — Office sengaja tidak ada (§9 keputusan 4)", () => {
-		expect([...TIPE_DIIZINKAN]).toEqual(["application/pdf", "image/jpeg", "image/png"]);
+		expect([...TIPE_DIIZINKAN]).toEqual([
+			"application/pdf",
+			"image/jpeg",
+			"image/png",
+		]);
 		expect(TIPE_DIIZINKAN as readonly string[]).not.toContain(
 			"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 		);

@@ -13,24 +13,49 @@ import { describe, expect, it, vi } from "vitest";
  */
 
 const registry = [
-	{ idRt: "01", namaRt: "RT 01 Cikalong", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_01" },
-	{ idRt: "02", namaRt: "RT 02 Cikalong", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_02" },
-	{ idRt: "05", namaRt: "RT 05 Cikalong", rw: "03", kelurahan: "Cikalong", spreadsheetId: "SHEET_05" },
+	{
+		idRt: "01",
+		namaRt: "RT 01 Cikalong",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_01",
+	},
+	{
+		idRt: "02",
+		namaRt: "RT 02 Cikalong",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_02",
+	},
+	{
+		idRt: "05",
+		namaRt: "RT 05 Cikalong",
+		rw: "03",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_05",
+	},
 ];
 
 let sesi: { idRt: string | null; role: string } = { idRt: "01", role: "rw" };
 let cookieRt = "";
 
 vi.mock("@/lib/config", () => ({
-	env: { spreadsheetId: () => "SHEET_ENV", superadminEmails: () => [], bootstrapEmail: () => "" },
+	env: {
+		spreadsheetId: () => "SHEET_ENV",
+		superadminEmails: () => [],
+		bootstrapEmail: () => "",
+	},
 }));
 
 vi.mock("@/lib/tenant/registry", async () => {
-	const actual = await vi.importActual<typeof import("@/lib/tenant/registry")>("@/lib/tenant/registry");
+	const actual = await vi.importActual<typeof import("@/lib/tenant/registry")>(
+		"@/lib/tenant/registry",
+	);
 	return {
 		...actual,
 		listTenants: async () => registry,
-		findTenant: async (id: string) => registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
+		findTenant: async (id: string) =>
+			registry.find((t) => t.idRt === id.toLowerCase()) ?? null,
 	};
 });
 
@@ -39,8 +64,11 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 vi.mock("next/headers", () => ({
-	headers: async () => new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
-	cookies: async () => ({ get: () => (cookieRt ? { value: cookieRt } : undefined) }),
+	headers: async () =>
+		new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
+	cookies: async () => ({
+		get: () => (cookieRt ? { value: cookieRt } : undefined),
+	}),
 }));
 
 describe("rw boleh memilih RT di wilayahnya", () => {

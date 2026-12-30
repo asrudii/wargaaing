@@ -44,7 +44,9 @@ export function RegisterSW() {
 			// Data yang DITOLAK server dulu dibuang tanpa pesan = hilang tanpa
 			// jejak. Sekarang diberitahukan supaya bisa diisi ulang.
 			if (ditolak.length === 1) {
-				toast.error(`Data offline ditolak server: ${ditolak[0]} — perlu diisi ulang.`);
+				toast.error(
+					`Data offline ditolak server: ${ditolak[0]} — perlu diisi ulang.`,
+				);
 			} else if (ditolak.length > 1) {
 				toast.error(
 					`${ditolak.length} data offline ditolak server — perlu diisi ulang.`,

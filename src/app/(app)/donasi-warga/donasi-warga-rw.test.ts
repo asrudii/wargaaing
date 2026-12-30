@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
 
 /**
  * /donasi-warga adalah DUA halaman dalam satu berkas:
@@ -18,15 +18,14 @@ import { resolve } from "node:path";
  * Tes di bawah mengunci perbaikannya — kalau ada yang mengembalikan RW ke
  * jalur baca-saja, ini merah.
  */
-const SUMBER = readFileSync(
-	resolve(__dirname, "page.tsx"),
-	"utf8",
-);
+const SUMBER = readFileSync(resolve(__dirname, "page.tsx"), "utf8");
 
 describe("/donasi-warga — RW kelola, warga lihat", () => {
 	it("RW mendapat komponen KELOLA, bukan versi warga", () => {
 		// Baris pemilih komponen harus punya cabang rw -> DonasiDirectory.
-		expect(SUMBER).toMatch(/rw\s*\?\s*<DonasiDirectory\s*\/>\s*:\s*<DonasiWargaDirectory/);
+		expect(SUMBER).toMatch(
+			/rw\s*\?\s*<DonasiDirectory\s*\/>\s*:\s*<DonasiWargaDirectory/,
+		);
 	});
 
 	it("masih mengimpor komponen Kelola", () => {
