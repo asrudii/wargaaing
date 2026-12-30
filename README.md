@@ -96,6 +96,7 @@ Setiap variabel sudah dijelaskan di `.env.example`. Yang **wajib**:
 |---|---|
 | `AUTH_SECRET` | `openssl rand -base64 32` |
 | `AUTH_URL` | `http://localhost:3000` |
+| `NEXT_PUBLIC_BASE_URL` | Gunakan `http://localhost:3000` saat pengembangan. Sebelum build produksi, isi dengan URL HTTPS aplikasi tanpa garis miring di akhir agar QR surat dan tautan notifikasi mengarah ke domain yang benar. |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | dari OAuth client |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `...@....iam.gserviceaccount.com` |
 | `GOOGLE_PRIVATE_KEY_B64` | kunci privat, di-base64 |
@@ -131,7 +132,7 @@ Tab spreadsheet akan dibuat otomatis saat pertama dipakai.
 | `npm run lint` | Biome |
 | `npm run format` | rapikan format |
 | `npm run tambah-rt` | daftarkan RT baru (mode multi-RT) |
-| `npm run hapus-rt` | hapus RT dari registry |
+| `npm run init-sheet` | siapkan tab keluarga, warga, dan users yang belum ada |
 
 ## Dokumentasi
 
