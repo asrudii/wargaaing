@@ -73,7 +73,7 @@ vi.mock("@/lib/tenant/registry", () => {
 		},
 	];
 	return {
-		listTenants: async () => TENANT,
+		listTenants: vi.fn(async () => TENANT),
 		findTenant: async (id: string) => TENANT.find((t) => t.idRt === id),
 		fallbackTenant: () => TENANT[0],
 	};
@@ -140,6 +140,7 @@ vi.mock("@/lib/tenant/active", () => ({
 
 let slugTerpilih = "";
 
+const { listTenants } = await import("@/lib/tenant/registry");
 const { GET: getWarga } = await import("@/app/api/v1/warga/route");
 const { GET: getKeluarga } = await import("@/app/api/v1/keluarga/route");
 
@@ -291,5 +292,39 @@ describe("rw — switcher RT (filter per RT)", () => {
 		slugTerpilih = "01";
 		const body = await (await panggil(getWarga)).json();
 		expect(body.data.map((r: { _id_rt: string }) => r._id_rt)).toEqual(["01"]);
+	});
+});
+
+describe.each([
+	["warga", getWarga],
+	["keluarga", getKeluarga],
+] as const)("biaya baca %s", (_tab, get) => {
+	it("menyaring sebelum membaca dan hanya mengambil registry sekali", async () => {
+		sesiAktif("rw", null);
+		slugTerpilih = "_rw";
+		vi.mocked(listTenants).mockClear();
+		rtDiminta = undefined;
+		const res = await panggil(get, "filter_rt=02");
+		expect((await res.json()).data).toMatchObject([
+			{ _id_rt: "02", _nama_rt: "RT 02" },
+		]);
+		expect(rtDiminta).toMatchObject([{ idRt: "02" }]);
+		expect(listTenants).toHaveBeenCalledTimes(1);
+	});
+	it("filter yang bertentangan dengan switcher tidak membaca data", async () => {
+		sesiAktif("rw", null);
+		slugTerpilih = "01";
+		rtDiminta = undefined;
+		const res = await panggil(get, "filter_rt=02");
+		expect(res.status).toBe(200);
+		expect((await res.json()).data).toEqual([]);
+		expect(rtDiminta).toBeUndefined();
+	});
+	it("pengurus satu RT tidak butuh daftar wilayah", async () => {
+		sesiAktif("ketua", "01");
+		slugTerpilih = "";
+		vi.mocked(listTenants).mockClear();
+		expect((await panggil(get)).status).toBe(200);
+		expect(listTenants).not.toHaveBeenCalled();
 	});
 });

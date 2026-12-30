@@ -1,22 +1,15 @@
 import { NextResponse } from "next/server";
+import { daftarPenduduk } from "@/lib/api/register-penduduk";
 import { auth } from "@/lib/auth";
 import { pengurusEfektif } from "@/lib/auth/roles";
 import { keluargaCreateSchema } from "@/lib/schemas/keluarga";
 import {
 	createKeluarga,
 	DuplicateError,
-	listKeluarga,
 	listKeluargaFresh,
 } from "@/lib/services/keluarga";
 import { isAggregateMode, selectedTenantSlug } from "@/lib/tenant/active";
-import { aggregateFlat } from "@/lib/tenant/aggregate";
-import { withSessionTenant, withViewTenant } from "@/lib/tenant/resolve";
-import {
-	bolehLihatDataWarga,
-	cakupanWarga,
-	rwAkunSesi,
-	rwPunyaWilayah,
-} from "@/lib/tenant/rw";
+import { withSessionTenant } from "@/lib/tenant/resolve";
 
 export const runtime = "nodejs";
 
@@ -27,80 +20,7 @@ export const runtime = "nodejs";
  * 2026-09-23). Superadmin: semua RT.
  */
 export async function GET(req: Request) {
-	const session = await auth();
-	if (!session?.user) {
-		return NextResponse.json(
-			{ data: null, error: { code: "UNAUTHORIZED" } },
-			{ status: 401 },
-		);
-	}
-	// Status akun ikut menentukan: pendaftar ber-role ketua yang belum
-	// disetujui tidak boleh membaca register RT (sebelumnya lolos).
-	if (!bolehLihatDataWarga(session.user.role, session.user.status)) {
-		return NextResponse.json(
-			{
-				data: null,
-				error: {
-					code: "FORBIDDEN",
-					message: "Akun kamu belum disetujui pengurus RT.",
-				},
-			},
-			{ status: 403 },
-		);
-	}
-	const slug = await selectedTenantSlug(req);
-	const cakupan = await cakupanWarga(
-		session.user.role,
-		rwAkunSesi(session.user),
-		slug,
-	);
-	// Dua keadaan berbeda yang sama-sama menghasilkan cakupan kosong:
-	// wilayah akun tak terdefinisi (salah konfigurasi → 403) vs switcher memilih
-	// RT di luar wilayah (pilihan kosong yang sah). Hanya yang pertama error.
-	if (session.user.role === "rw") {
-		const wilayah = rwAkunSesi(session.user);
-		if (!(await rwPunyaWilayah(wilayah))) {
-			return NextResponse.json(
-				{
-					data: null,
-					error: {
-						code: "RW_TAK_TERDEFINISI",
-						message:
-							"Wilayah RW akunmu belum terdefinisi. Hubungi pengelola aplikasi.",
-					},
-				},
-				{ status: 403 },
-			);
-		}
-	}
-	// `rw` TIDAK lewat `withViewTenant`: resolver itu menuntut tenant tunggal
-	// dari sesi, dan `rw` tak punya `id_rt` → melempar → 500. `aggregateFlat`
-	// sudah membungkus tiap RT dengan konteksnya sendiri.
-	const agregat =
-		session.user.role === "superadmin" || session.user.role === "rw";
-	let data: Awaited<ReturnType<typeof listKeluarga>>;
-	if (session.user.role === "rw") {
-		data = await aggregateFlat("keluarga", cakupan);
-	} else if (session.user.role === "superadmin") {
-		data = await withViewTenant(
-			req,
-			() => listKeluarga(),
-			() => aggregateFlat("keluarga", cakupan),
-		);
-	} else {
-		data = await withViewTenant(req, () => listKeluarga());
-	}
-
-	const { searchParams } = new URL(req.url);
-	const filterRt = searchParams.get("filter_rt")?.trim().toLowerCase();
-	// `filter_rt` hanya boleh MEMPERSEMPIT cakupan yang sudah sah.
-	if (filterRt && agregat) {
-		return NextResponse.json({
-			data: data.filter((r) => r._id_rt === filterRt),
-			error: null,
-		});
-	}
-	return NextResponse.json({ data, error: null });
+	return daftarPenduduk(req, "keluarga");
 }
 
 /** POST /api/v1/keluarga — create KK + members (§5.3.4). Any APPROVED user. */
