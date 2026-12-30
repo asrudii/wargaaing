@@ -4,11 +4,11 @@ import type { MetadataRoute } from "next";
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
 	const { getBranding } = await import("@/lib/branding");
 	const b = await getBranding();
-	const fullName = b.tagline ? b.name + " — " + b.tagline : b.name;
+	const fullName = b.tagline ? `${b.name} — ${b.tagline}` : b.name;
 	return {
 		name: fullName,
 		short_name: b.name,
-		description: b.tagline || "Layanan warga " + b.name,
+		description: b.tagline || `Layanan warga ${b.name}`,
 		start_url: "/",
 		display: "standalone",
 		background_color: "#ffffff",

@@ -34,7 +34,7 @@ const err = (code: string, message: string, status: number) =>
  * dirender di origin aplikasi.
  */
 export async function GET(
-	req: Request,
+	_req: Request,
 	{ params }: { params: Promise<{ id: string }> },
 ) {
 	const { id } = await params;

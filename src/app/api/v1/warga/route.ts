@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { umur } from "@/lib/services/dashboard";
 import { listWarga } from "@/lib/services/keluarga";
+import { selectedTenantSlug } from "@/lib/tenant/active";
 import { aggregateFlat } from "@/lib/tenant/aggregate";
 import { withViewTenant } from "@/lib/tenant/resolve";
 import {
@@ -10,7 +11,6 @@ import {
 	rwAkunSesi,
 	rwPunyaWilayah,
 } from "@/lib/tenant/rw";
-import { selectedTenantSlug } from "@/lib/tenant/active";
 
 export const runtime = "nodejs";
 
@@ -84,8 +84,9 @@ export async function GET(req: Request) {
 			);
 		}
 	}
-	const agregat = session.user.role === "superadmin" || session.user.role === "rw";
-	let data;
+	const agregat =
+		session.user.role === "superadmin" || session.user.role === "rw";
+	let data: Awaited<ReturnType<typeof listWarga>>;
 	if (session.user.role === "rw") {
 		data = await aggregateFlat("warga", cakupan);
 	} else if (session.user.role === "superadmin") {

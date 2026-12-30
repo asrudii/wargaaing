@@ -20,4 +20,3 @@ export const metadata: Metadata = { title: "Surat Saya — Dayamekar" };
 export default function SuratSayaPage() {
 	return <SuratSaya />;
 }
-

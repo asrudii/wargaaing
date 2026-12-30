@@ -30,7 +30,12 @@ vi.mock("@/lib/sheets/repo", () => ({
 		sheet.push({ ...rec });
 	}),
 	updateBy: vi.fn(
-		async (_t: string, col: string, val: string, patch: Record<string, string>) => {
+		async (
+			_t: string,
+			col: string,
+			val: string,
+			patch: Record<string, string>,
+		) => {
 			const i = sheet.findIndex((r) => r[col] === val);
 			if (i === -1) throw new Error("not found");
 			sheet[i] = { ...sheet[i], ...patch };

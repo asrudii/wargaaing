@@ -36,11 +36,7 @@ export function PasswordInput({
 				aria-pressed={terlihat}
 				className="absolute inset-y-0 right-0 grid w-10 place-items-center text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
 			>
-				{terlihat ? (
-					<EyeOff className="size-4" />
-				) : (
-					<Eye className="size-4" />
-				)}
+				{terlihat ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
 			</button>
 		</div>
 	);

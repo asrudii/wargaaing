@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { ringkasan } from "@/lib/services/dashboard";
-import { ALL_SLUG, RW_SLUG, isAggregateMode, selectedTenantSlug } from "@/lib/tenant/active";
+import {
+	ALL_SLUG,
+	isAggregateMode,
+	RW_SLUG,
+	selectedTenantSlug,
+} from "@/lib/tenant/active";
 import { aggregateRingkasan } from "@/lib/tenant/aggregate";
 import { withSessionTenant } from "@/lib/tenant/resolve";
 import { bolehLihatDataWarga } from "@/lib/tenant/rw";
@@ -71,8 +76,7 @@ export async function GET(req: Request) {
 		return NextResponse.json({ data, error: null });
 	}
 
-	const agregat =
-		(await isAggregateMode(slug)) || session.user.role === "rw";
+	const agregat = (await isAggregateMode(slug)) || session.user.role === "rw";
 	if (agregat) {
 		const data = await withSessionTenant(req, () =>
 			aggregateRingkasan(ringkasan),

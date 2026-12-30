@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_SLUG, RW_SLUG, isAggregateMode } from "@/lib/tenant/active";
+import { ALL_SLUG, isAggregateMode, RW_SLUG } from "@/lib/tenant/active";
 
 /**
  * Regresi: `selected_rt=_rw` — cookie yang DITULIS SENDIRI aplikasi ini

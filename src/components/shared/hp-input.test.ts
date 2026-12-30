@@ -12,9 +12,10 @@ import { describe, expect, it } from "vitest";
  */
 function bersihkan(mentah: string, maxLength = 20): string {
 	const plus = mentah.startsWith("+") ? "+" : "";
-	return (
-		plus + mentah.replace(/[^\d\s()+-]/g, "").replace(/\+/g, "")
-	).slice(0, maxLength);
+	return (plus + mentah.replace(/[^\d\s()+-]/g, "").replace(/\+/g, "")).slice(
+		0,
+		maxLength,
+	);
 }
 
 describe("HpInput — filter ketikan", () => {

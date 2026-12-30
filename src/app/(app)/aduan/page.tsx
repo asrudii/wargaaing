@@ -1,4 +1,3 @@
-
 import { redirect } from "next/navigation";
 import { PengaduanDirectory } from "@/components/pengaduan/pengaduan-directory";
 import { Kosong } from "@/components/shared/state";

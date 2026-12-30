@@ -85,15 +85,15 @@ export async function listRtAdminFresh(): Promise<RtAdminRow[]> {
 async function pastikanSpreadsheetKosong(
 	spreadsheetId: string,
 ): Promise<Set<string>> {
-	let meta;
+	let tabs: string[];
 	try {
-		meta = await sheetsClient().spreadsheets.get({ spreadsheetId });
+		const meta = await sheetsClient().spreadsheets.get({ spreadsheetId });
+		tabs = (meta.data.sheets ?? []).map((s) => s.properties?.title ?? "");
 	} catch {
 		throw new RtSheetError(
 			"Tidak bisa membuka spreadsheet. Pastikan sudah di-share ke service account sebagai Editor.",
 		);
 	}
-	const tabs = (meta.data.sheets ?? []).map((s) => s.properties?.title ?? "");
 	const res = await sheetsClient().spreadsheets.values.batchGet({
 		spreadsheetId,
 		ranges: tabs.map((t) => `${t}!A1:A3`),

@@ -16,8 +16,20 @@ import { describe, expect, it, vi } from "vitest";
  */
 
 const registry = [
-	{ idRt: "rt05", namaRt: "RT 05", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_RT05" },
-	{ idRt: "rt06", namaRt: "RT 06", rw: "02", kelurahan: "Cikalong", spreadsheetId: "SHEET_RT06" },
+	{
+		idRt: "rt05",
+		namaRt: "RT 05",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_RT05",
+	},
+	{
+		idRt: "rt06",
+		namaRt: "RT 06",
+		rw: "02",
+		kelurahan: "Cikalong",
+		spreadsheetId: "SHEET_RT06",
+	},
 ];
 
 let sesi: { idRt: string | null; role: string } = { idRt: null, role: "rw" };
@@ -48,8 +60,11 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 vi.mock("next/headers", () => ({
-	headers: async () => new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
-	cookies: async () => ({ get: () => (cookieRt ? { value: cookieRt } : undefined) }),
+	headers: async () =>
+		new Headers(cookieRt ? { cookie: `selected_rt=${cookieRt}` } : {}),
+	cookies: async () => ({
+		get: () => (cookieRt ? { value: cookieRt } : undefined),
+	}),
 }));
 
 describe("withViewTenant — rw masuk jalur agregat, bukan single", () => {
@@ -66,7 +81,9 @@ describe("withViewTenant — rw masuk jalur agregat, bukan single", () => {
 				new Request("http://x/api"),
 				async () => {
 					dipakai = "SINGLE";
-					throw new Error("AggregateModeError: singleFn tidak boleh dipakai rw");
+					throw new Error(
+						"AggregateModeError: singleFn tidak boleh dipakai rw",
+					);
 				},
 				async () => {
 					dipakai = "AGREGAT";

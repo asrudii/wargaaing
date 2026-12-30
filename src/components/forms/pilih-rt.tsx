@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { RtPilihan } from "@/components/forms/rt-logika";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -9,15 +10,14 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { type RtPilihan } from "@/components/forms/rt-logika";
 
 // Aturan RT (mana yang dipakai, kapan wajib memilih) ada di rt-logika.ts —
 // dipisah supaya bisa diuji tanpa React. Di sini hanya komponen + hook-nya.
 export {
 	perluPilihRt,
+	type RtPilihan,
 	rtEfektif,
 	withRt,
-	type RtPilihan,
 } from "@/components/forms/rt-logika";
 
 /**

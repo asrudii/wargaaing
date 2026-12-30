@@ -39,8 +39,8 @@ describe("daftar akun tidak menawarkan pemilih RT", () => {
 	});
 
 	it("tidak ada tombol/kolom aksi untuk memindahkan akun antar-RT", () => {
-		expect(daftar).not.toContain("placeholder=\"Belum ada RT\"");
-		expect(daftar).not.toContain("aria-label={`RT untuk ${u.email}`}");
+		expect(daftar).not.toContain('placeholder="Belum ada RT"');
+		expect(daftar).not.toMatch(/aria-label=\{`RT untuk \$\{u\.email\}`\}/);
 	});
 
 	it("info RT tetap ditampilkan sebagai teks biasa (bukan hilang)", () => {

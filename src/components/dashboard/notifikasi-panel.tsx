@@ -1,6 +1,6 @@
+import { NotifikasiDaftar } from "@/components/dashboard/notifikasi-daftar";
 import type { Notifikasi } from "@/lib/services/notifikasi";
 import { ambilNotifikasi } from "@/lib/services/notifikasi";
-import { NotifikasiDaftar } from "@/components/dashboard/notifikasi-daftar";
 
 /**
  * Notifikasi dashboard (menggantikan AntreanBanner + PendingUsersBanner).

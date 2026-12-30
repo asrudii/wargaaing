@@ -99,9 +99,7 @@ vi.mock("@/lib/services/dokumen", () => ({
 		return d && d.idRt === idRt ? d : null;
 	},
 	getDokumenSemuaRt: async (id: string) => {
-		const d = [dokRt01, dokRt02, dokPublik01].find(
-			(x) => x.idDokumen === id,
-		);
+		const d = [dokRt01, dokRt02, dokPublik01].find((x) => x.idDokumen === id);
 		return d
 			? {
 					dokumen: d,

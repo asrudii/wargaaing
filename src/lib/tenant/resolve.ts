@@ -87,9 +87,7 @@ export async function resolveSessionTenant(req?: Request): Promise<Tenant> {
 		const pilih = await cakupanWarga("rw", rwAkunSesi(session.user), slug);
 		const t = pilih[0];
 		if (t) return t;
-		throw new TenantTidakDikenal(
-			`RT "${slug}" di luar wilayah akun RW ini.`,
-		);
+		throw new TenantTidakDikenal(`RT "${slug}" di luar wilayah akun RW ini.`);
 	}
 
 	if (idRt) {
@@ -202,8 +200,7 @@ export async function withViewTenant<T>(
 	// (bukan melempar), dan rebutannya berubah jadi 500 berantai.
 	const slug = await selectedTenantSlug(req);
 	const agregat =
-		bolehAgregatSemuaRt(session?.user?.role) ||
-		session?.user?.role === "rw";
+		bolehAgregatSemuaRt(session?.user?.role) || session?.user?.role === "rw";
 	if (agregat) {
 		const { isAggregateMode } = await import("@/lib/tenant/active");
 		if ((await isAggregateMode(slug)) || session?.user?.role === "rw") {

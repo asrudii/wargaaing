@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
 /**
  * Uji pengunci fix 8 Sep: baris soft-deleted (is_aktif=FALSE) tidak boleh
@@ -56,7 +56,6 @@ vi.mock("@/lib/tenant/registry", () => ({
 
 import { getAll } from "@/lib/sheets/repo";
 import { aggregateFlat } from "@/lib/tenant/aggregate";
-import { listTenants } from "@/lib/tenant/registry";
 
 const mockGetAll = vi.mocked(getAll);
 

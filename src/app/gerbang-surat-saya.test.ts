@@ -16,10 +16,7 @@ import { describe, expect, it } from "vitest";
  */
 const LAYOUT = readFileSync("src/app/(app)/layout.tsx", "utf8");
 const HALAMAN = readFileSync("src/app/(app)/surat/saya/page.tsx", "utf8");
-const KUNCI = readFileSync(
-	"src/components/shell/kunci-surat-saya.tsx",
-	"utf8",
-);
+const KUNCI = readFileSync("src/components/shell/kunci-surat-saya.tsx", "utf8");
 
 describe("gerbang /surat/saya ada di layout", () => {
 	it("layout merender KunciSuratSaya", () => {

@@ -101,9 +101,7 @@ export async function cakupanWarga(
  *
  * Keduanya menghasilkan `cakupan` kosong; hanya yang pertama yang salah.
  */
-export async function rwPunyaWilayah(
-	rwAkun: string,
-): Promise<boolean> {
+export async function rwPunyaWilayah(rwAkun: string): Promise<boolean> {
 	const nilai = rwAkun.trim();
 	if (!nilai) return false;
 	const semua = await listTenants();

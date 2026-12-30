@@ -40,10 +40,12 @@ export function useFormRt(opts?: { skip?: boolean }): FormRtState & {
 			setLoading(false);
 			return;
 		}
+		let aktif = true;
+		setLoading(true);
 		fetch("/api/v1/tenant/selected")
 			.then((r) => r.json())
 			.then((j) => {
-				if (j?.data) {
+				if (aktif && j?.data) {
 					const list = (j.data.rt ?? []) as RtOpt[];
 					const filtered = list.filter((x) => x.id_rt !== "_all");
 					setRt(filtered);
@@ -52,8 +54,13 @@ export function useFormRt(opts?: { skip?: boolean }): FormRtState & {
 					setLocked(!!j.data.locked);
 				}
 			})
-			.finally(() => setLoading(false));
-	}, []);
+			.finally(() => {
+				if (aktif) setLoading(false);
+			});
+		return () => {
+			aktif = false;
+		};
+	}, [opts?.skip]);
 
 	// Listen to RT switcher changes in header — form auto-syncs.
 	useEffect(

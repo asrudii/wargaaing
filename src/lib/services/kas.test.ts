@@ -258,7 +258,12 @@ describe("buku kas RW sendiri — terpisah dari kas RT", () => {
 		// tercampur, saldo RW akan memuat iuran warga — persis yang diminta
 		// untuk TIDAK terjadi.
 		sheet = [
-			{ id_kas: "rt1", tanggal: "2026-09-01", jenis: "MASUK", nominal: "100000" },
+			{
+				id_kas: "rt1",
+				tanggal: "2026-09-01",
+				jenis: "MASUK",
+				nominal: "100000",
+			},
 		];
 		const { listKasRwSendiri } = await import("@/lib/services/kas");
 		const d = await listKasRwSendiri();
@@ -268,9 +273,7 @@ describe("buku kas RW sendiri — terpisah dari kas RT", () => {
 
 	it("catatKasRw menulis ke buku RW, dan saldonya naik", async () => {
 		sheet = [];
-		const { catatKasRw, listKasRwSendiri } = await import(
-			"@/lib/services/kas"
-		);
+		const { catatKasRw, listKasRwSendiri } = await import("@/lib/services/kas");
 		await catatKasRw(
 			{
 				tanggal: "2026-09-28",
@@ -292,9 +295,7 @@ describe("buku kas RW sendiri — terpisah dari kas RT", () => {
 		sheet = [
 			{ id_kas: "a", tanggal: "2026-09-01", jenis: "MASUK", nominal: "300000" },
 		];
-		const { catatKasRw, listKasRwSendiri } = await import(
-			"@/lib/services/kas"
-		);
+		const { catatKasRw, listKasRwSendiri } = await import("@/lib/services/kas");
 		await catatKasRw(
 			{
 				tanggal: "2026-09-20",

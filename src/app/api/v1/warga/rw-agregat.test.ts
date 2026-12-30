@@ -29,8 +29,8 @@ const sesiAktif = (role: string, idRt: string | null, status = "aktif") => {
 	sesi = { email: `${role}@x.test`, role, idRt, status };
 };
 
-let rwEnv = "03";
-const asliRw = process.env.NEXT_PUBLIC_RW;
+const rwEnv = "03";
+const _asliRw = process.env.NEXT_PUBLIC_RW;
 // `rwAkunSesi` membaca env build-time (PRD §8 no.1: kolom `rw` per akun belum
 // ada di sheet produksi). Satu deployment = satu RW, jadi test menyetelnya.
 process.env.NEXT_PUBLIC_RW = rwEnv;
@@ -40,18 +40,37 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 vi.mock("@/lib/auth/roles", async () => {
-	const asli = await vi.importActual<typeof import("@/lib/auth/roles")>(
-		"@/lib/auth/roles",
-	);
+	const asli =
+		await vi.importActual<typeof import("@/lib/auth/roles")>(
+			"@/lib/auth/roles",
+		);
 	return asli;
 });
 
 // Registry: RW 03 = RT 01, RT 02 · RW 04 = RT 05 (tetangga yang harus tertutup).
 vi.mock("@/lib/tenant/registry", () => {
 	const TENANT = [
-		{ idRt: "01", namaRt: "RT 01", rw: "03", kelurahan: "X", spreadsheetId: "s01" },
-		{ idRt: "02", namaRt: "RT 02", rw: "03", kelurahan: "X", spreadsheetId: "s02" },
-		{ idRt: "05", namaRt: "RT 05", rw: "04", kelurahan: "X", spreadsheetId: "s05" },
+		{
+			idRt: "01",
+			namaRt: "RT 01",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s01",
+		},
+		{
+			idRt: "02",
+			namaRt: "RT 02",
+			rw: "03",
+			kelurahan: "X",
+			spreadsheetId: "s02",
+		},
+		{
+			idRt: "05",
+			namaRt: "RT 05",
+			rw: "04",
+			kelurahan: "X",
+			spreadsheetId: "s05",
+		},
 	];
 	return {
 		listTenants: async () => TENANT,
@@ -61,7 +80,7 @@ vi.mock("@/lib/tenant/registry", () => {
 });
 
 // aggregateFlat dipanggil dengan cakupan; catat argumennya supaya bisa diperiksa.
-let rtDiminta: unknown = undefined;
+let rtDiminta: unknown;
 vi.mock("@/lib/tenant/aggregate", () => ({
 	aggregateFlat: async (tab: string, daftarRt?: Array<{ idRt: string }>) => {
 		rtDiminta = daftarRt;
@@ -106,9 +125,7 @@ vi.mock("@/lib/services/keluarga", async () => {
 	);
 	return {
 		...asli,
-		listWarga: async () => [
-			{ nama_lengkap: "SENDIRI", _id_rt: undefined },
-		],
+		listWarga: async () => [{ nama_lengkap: "SENDIRI", _id_rt: undefined }],
 		listKeluarga: async () => [{ no_kk: "SENDIRI" }],
 	};
 });
@@ -190,9 +207,9 @@ describe("rw — agregat data warga (warga & keluarga)", () => {
 		rtDiminta = "BELUM";
 		const res = await panggil(getWarga);
 		const body = await res.json();
-		expect(body.data.map((r: { nama_lengkap: string }) => r.nama_lengkap)).toEqual([
-			"SENDIRI",
-		]);
+		expect(
+			body.data.map((r: { nama_lengkap: string }) => r.nama_lengkap),
+		).toEqual(["SENDIRI"]);
 		expect(rtDiminta).toBe("BELUM");
 	});
 

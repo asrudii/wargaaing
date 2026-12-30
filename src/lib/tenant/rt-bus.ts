@@ -86,7 +86,7 @@ export function onRtChange(handler: (rt: string) => void): () => void {
 	return () => {
 		window.removeEventListener(EVENT, onWin);
 		if (ch) {
-			ch.removeEventListener("message", onMsg!);
+			if (onMsg) ch.removeEventListener("message", onMsg);
 			ch.close();
 		}
 	};

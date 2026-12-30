@@ -57,8 +57,14 @@ describe("kunciDraft — kunci penyimpanan per scope", () => {
 	});
 
 	it("dengan scope: kunci dipisah, dua akun tidak berbagi draft", () => {
-		const k1 = kunciDraft("erte:draft:keluarga-baru", scopeDraft("a@uji.local"));
-		const k2 = kunciDraft("erte:draft:keluarga-baru", scopeDraft("b@uji.local"));
+		const k1 = kunciDraft(
+			"erte:draft:keluarga-baru",
+			scopeDraft("a@uji.local"),
+		);
+		const k2 = kunciDraft(
+			"erte:draft:keluarga-baru",
+			scopeDraft("b@uji.local"),
+		);
 		expect(k1).not.toBe(k2);
 		expect(k1.startsWith("erte:draft:keluarga-baru@")).toBe(true);
 	});

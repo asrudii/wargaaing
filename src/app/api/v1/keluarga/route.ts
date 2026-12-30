@@ -76,8 +76,9 @@ export async function GET(req: Request) {
 	// `rw` TIDAK lewat `withViewTenant`: resolver itu menuntut tenant tunggal
 	// dari sesi, dan `rw` tak punya `id_rt` → melempar → 500. `aggregateFlat`
 	// sudah membungkus tiap RT dengan konteksnya sendiri.
-	const agregat = session.user.role === "superadmin" || session.user.role === "rw";
-	let data;
+	const agregat =
+		session.user.role === "superadmin" || session.user.role === "rw";
+	let data: Awaited<ReturnType<typeof listKeluarga>>;
 	if (session.user.role === "rw") {
 		data = await aggregateFlat("keluarga", cakupan);
 	} else if (session.user.role === "superadmin") {

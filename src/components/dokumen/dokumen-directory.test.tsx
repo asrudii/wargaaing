@@ -42,8 +42,7 @@ const { DokumenDirectory } = await import(
 	"@/components/dokumen/dokumen-directory"
 );
 
-const render = () =>
-	renderToStaticMarkup(createElement(DokumenDirectory));
+const render = () => renderToStaticMarkup(createElement(DokumenDirectory));
 
 describe("kuota dokumen penuh", () => {
 	// Atribut `disabled=""` (bukan `/disabled/` — kelas Tailwind tiap tombol

@@ -47,30 +47,28 @@ export default async function SuratHubPage() {
 				{menuSurat(
 					pengurusEfektif(session.user.role, session.user.status),
 					session.user.role === "rw",
-				).map(
-					(m) => (
-						<li key={m.href}>
-							<Link href={m.href} className="block active:scale-[0.99]">
-								<Card className="transition-colors hover:bg-accent/40">
-									<CardContent className="flex items-center gap-3 p-4">
-										<span
-											className={cn(
-												"grid size-11 shrink-0 place-items-center rounded-xl",
-												m.tone,
-											)}
-										>
-											<IkonNav nama={m.icon} className="size-5" />
-										</span>
-										<div className="min-w-0">
-											<p className="font-medium">{m.label}</p>
-											<p className="text-muted-foreground text-sm">{m.desc}</p>
-										</div>
-									</CardContent>
-								</Card>
-							</Link>
-						</li>
-					),
-				)}
+				).map((m) => (
+					<li key={m.href}>
+						<Link href={m.href} className="block active:scale-[0.99]">
+							<Card className="transition-colors hover:bg-accent/40">
+								<CardContent className="flex items-center gap-3 p-4">
+									<span
+										className={cn(
+											"grid size-11 shrink-0 place-items-center rounded-xl",
+											m.tone,
+										)}
+									>
+										<IkonNav nama={m.icon} className="size-5" />
+									</span>
+									<div className="min-w-0">
+										<p className="font-medium">{m.label}</p>
+										<p className="text-muted-foreground text-sm">{m.desc}</p>
+									</div>
+								</CardContent>
+							</Card>
+						</Link>
+					</li>
+				))}
 			</ul>
 		</div>
 	);

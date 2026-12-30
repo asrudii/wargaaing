@@ -41,7 +41,8 @@ function stubClientWindow() {
 			for (const l of listeners[e.type] ?? []) l(e);
 		},
 		addEventListener: (type: string, l: (e: unknown) => void) => {
-			(listeners[type] ??= []).push(l);
+			listeners[type] ??= [];
+			listeners[type].push(l);
 		},
 		removeEventListener: (type: string, l: (e: unknown) => void) => {
 			listeners[type] = (listeners[type] ?? []).filter((x) => x !== l);

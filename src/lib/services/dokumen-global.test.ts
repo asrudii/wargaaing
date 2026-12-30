@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 
 /**
  * Tab `dokumen` GLOBAL, bukan per-RT (keputusan Udi 2026-09-28).
@@ -25,7 +25,9 @@ describe("tab dokumen global (sheet management)", () => {
 	});
 
 	it("listDokumen membaca satu tab global, bukan menggabung per-RT", () => {
-		expect(SRC).toMatch(/runWithRegistry\(\(\) => getAllOpsional\(TAB_DOKUMEN\)\)/);
+		expect(SRC).toMatch(
+			/runWithRegistry\(\(\) => getAllOpsional\(TAB_DOKUMEN\)\)/,
+		);
 	});
 
 	it("kuota dihitung dari satu tab yang sama", () => {

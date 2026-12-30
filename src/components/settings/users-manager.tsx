@@ -5,7 +5,7 @@ import { Check, Loader2, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Daftar, Role, Status } from "@/components/settings/akun-tipe";
-import { type RtPilihan, RtTeks } from "@/components/settings/rt-teks";
+import { RtTeks } from "@/components/settings/rt-teks";
 import { TambahAkunDialog } from "@/components/settings/tambah-akun-dialog";
 import { TableSkeleton } from "@/components/shared/loading-skeletons";
 import { Galat, Kosong } from "@/components/shared/state";

@@ -35,26 +35,37 @@ describe("anggotaSchema — batas panjang teks bebas", () => {
 	});
 
 	it("tolak nama 5000 huruf", () => {
-		const r = anggotaSchema.safeParse({ ...anggota, nama_lengkap: "A".repeat(5000) });
+		const r = anggotaSchema.safeParse({
+			...anggota,
+			nama_lengkap: "A".repeat(5000),
+		});
 		expect(r.success).toBe(false);
 	});
 
 	it("tolak tempat lahir 5000 huruf", () => {
-		const r = anggotaSchema.safeParse({ ...anggota, tempat_lahir: "B".repeat(5000) });
+		const r = anggotaSchema.safeParse({
+			...anggota,
+			tempat_lahir: "B".repeat(5000),
+		});
 		expect(r.success).toBe(false);
 	});
 
 	it("tolak pekerjaan 5000 huruf", () => {
-		const r = anggotaSchema.safeParse({ ...anggota, jenis_pekerjaan: "C".repeat(5000) });
+		const r = anggotaSchema.safeParse({
+			...anggota,
+			jenis_pekerjaan: "C".repeat(5000),
+		});
 		expect(r.success).toBe(false);
 	});
 
 	it("tolak nama ayah/ibu 5000 huruf", () => {
 		expect(
-			anggotaSchema.safeParse({ ...anggota, nama_ayah: "D".repeat(5000) }).success,
+			anggotaSchema.safeParse({ ...anggota, nama_ayah: "D".repeat(5000) })
+				.success,
 		).toBe(false);
 		expect(
-			anggotaSchema.safeParse({ ...anggota, nama_ibu: "E".repeat(5000) }).success,
+			anggotaSchema.safeParse({ ...anggota, nama_ibu: "E".repeat(5000) })
+				.success,
 		).toBe(false);
 	});
 
@@ -69,12 +80,16 @@ describe("anggotaSchema — batas panjang teks bebas", () => {
 
 	it("terima tepat di batas, tolak satu di atasnya", () => {
 		expect(
-			anggotaSchema.safeParse({ ...anggota, nama_lengkap: "A".repeat(MAKS_NAMA) })
-				.success,
+			anggotaSchema.safeParse({
+				...anggota,
+				nama_lengkap: "A".repeat(MAKS_NAMA),
+			}).success,
 		).toBe(true);
 		expect(
-			anggotaSchema.safeParse({ ...anggota, nama_lengkap: "A".repeat(MAKS_NAMA + 1) })
-				.success,
+			anggotaSchema.safeParse({
+				...anggota,
+				nama_lengkap: "A".repeat(MAKS_NAMA + 1),
+			}).success,
 		).toBe(false);
 	});
 });
@@ -93,13 +108,17 @@ describe("keluargaCreateSchema — batas alamat", () => {
 	});
 
 	it("tolak alamat 5000 huruf", () => {
-		const r = keluargaCreateSchema.safeParse({ ...kk, alamat: "X".repeat(5000) });
+		const r = keluargaCreateSchema.safeParse({
+			...kk,
+			alamat: "X".repeat(5000),
+		});
 		expect(r.success).toBe(false);
 	});
 
 	it("terima tepat di batas", () => {
 		expect(
-			keluargaCreateSchema.safeParse({ ...kk, alamat: "X".repeat(MAKS_ALAMAT) }).success,
+			keluargaCreateSchema.safeParse({ ...kk, alamat: "X".repeat(MAKS_ALAMAT) })
+				.success,
 		).toBe(true);
 	});
 });
