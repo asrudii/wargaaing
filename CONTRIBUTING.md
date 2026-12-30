@@ -1,11 +1,11 @@
-# Berkontribusi ke eRTe
+# Berkontribusi ke Wargaaing
 
 Terima kasih. Baca ini dulu sebelum membuka PR — ada satu hal di bagian CLA yang
 bisa menghemat waktumu.
 
 ## Hal terpenting: lisensi dan CLA
 
-eRTe memakai **PolyForm Noncommercial License 1.0.0** (`LICENSE`) —
+Wargaaing memakai **PolyForm Noncommercial License 1.0.0** (`LICENSE`) —
 source-available dengan lisensi nonkomersial, bukan open source menurut
 definisi OSI. Proyek ini menghidupi dirinya dari layanan hosted bagi RT/RW, dan
 itu hanya mungkin kalau pemegang hak cipta memegang hak atas **seluruh** kode.

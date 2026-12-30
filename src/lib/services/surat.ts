@@ -264,12 +264,28 @@ function toPublik(r: Row): SuratPublik {
 	};
 }
 
+async function cariSurat(tiket: string) {
+	const nomor = tiket.trim().toUpperCase();
+	if (!nomor) return undefined;
+	return (await getAll(TAB)).find(
+		(row) => row.nomor_tiket?.toUpperCase() === nomor,
+	);
+}
+
+function milikPemohon(row: Row, email: string): boolean {
+	return (
+		email.trim() !== "" &&
+		row.email_pemohon?.toLowerCase() === email.toLowerCase()
+	);
+}
+
+function terbaruDulu(a: Row, b: Row): number {
+	return (b.dibuat_pada ?? "").localeCompare(a.dibuat_pada ?? "");
+}
+
 /** Cek status permohonan oleh warga (pakai nomor tiket). */
 export async function cekSurat(tiket: string): Promise<SuratPublik | null> {
-	const rows = await getAll(TAB);
-	const row = rows.find(
-		(r) => r.nomor_tiket?.toUpperCase() === tiket.trim().toUpperCase(),
-	);
+	const row = await cariSurat(tiket);
 	return row ? toPublik(row) : null;
 }
 
@@ -280,10 +296,8 @@ export async function cekSurat(tiket: string): Promise<SuratPublik | null> {
 export async function listSuratMilik(email: string): Promise<SuratPublik[]> {
 	const rows = await getAll(TAB);
 	return rows
-		.filter(
-			(r) => (r.email_pemohon ?? "").toLowerCase() === email.toLowerCase(),
-		)
-		.sort((a, b) => (b.dibuat_pada || "").localeCompare(a.dibuat_pada || ""))
+		.filter((row) => milikPemohon(row, email))
+		.sort(terbaruDulu)
 		.map(toPublik);
 }
 
@@ -298,23 +312,15 @@ export async function getSuratUntukCetak(
 	tiket: string,
 	emailPemilik: string,
 ): Promise<Row | null> {
-	const rows = await getAll(TAB);
-	const row = rows.find(
-		(r) => r.nomor_tiket?.toUpperCase() === tiket.trim().toUpperCase(),
-	);
+	const row = await cariSurat(tiket);
 	if (!row || row.status_surat !== STATUS_SURAT.DISETUJUI) return null;
-	if ((row.email_pemohon ?? "").toLowerCase() !== emailPemilik.toLowerCase()) {
-		return null;
-	}
-	return row;
+	return milikPemohon(row, emailPemilik) ? row : null;
 }
 
 /** Antrean surat untuk pengurus, terbaru dulu. */
 export async function listSurat(): Promise<Row[]> {
 	const rows = await getAll(TAB);
-	return rows.sort((a, b) =>
-		(b.dibuat_pada || "").localeCompare(a.dibuat_pada || ""),
-	);
+	return [...rows].sort(terbaruDulu);
 }
 
 /** Jumlah permohonan menunggu — untuk lonceng dashboard. */

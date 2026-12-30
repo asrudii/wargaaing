@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 const Q = readFileSync(
 	join(process.cwd(), "src/lib/queries/registrasi.ts"),
 	"utf8",
-);
+).replaceAll("\r\n", "\n");
 const ROUTE = readFileSync(
 	join(process.cwd(), "src/app/api/v1/registrasi/route.ts"),
 	"utf8",

@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -23,7 +23,7 @@ const PRIMITIF = /^src\/components\/ui\//;
 function berkasTsx(dir: string): string[] {
 	const out: string[] = [];
 	for (const nama of readdirSync(dir)) {
-		const p = join(dir, nama);
+		const p = posix.join(dir, nama);
 		if (statSync(p).isDirectory()) out.push(...berkasTsx(p));
 		else if (nama.endsWith(".tsx")) out.push(p);
 	}

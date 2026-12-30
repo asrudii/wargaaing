@@ -81,7 +81,14 @@ export function nikMismatch(
 	now: Date = new Date(),
 ): NikMismatch | null {
 	const parsed = parseNik(nik, now);
-	if (!parsed) return null;
+	return parsed ? bandingkanNik(parsed, tanggalLahir, jenisKelamin) : null;
+}
+
+function bandingkanNik(
+	parsed: NikParsed,
+	tanggalLahir: string,
+	jenisKelamin: string,
+): NikMismatch {
 	return {
 		// Only flag the date when the NIK yielded a valid one to compare.
 		tanggalLahir:
@@ -99,8 +106,8 @@ export function nikWarning(
 ): string | null {
 	const parsed = parseNik(nik, now);
 	if (!parsed) return null;
-	const m = nikMismatch(nik, tanggalLahir, jenisKelamin, now);
-	if (!m || (!m.tanggalLahir && !m.jenisKelamin)) return null;
+	const m = bandingkanNik(parsed, tanggalLahir, jenisKelamin);
+	if (!m.tanggalLahir && !m.jenisKelamin) return null;
 
 	const tgl = parsed.tanggalLahir
 		? formatTanggalId(parsed.tanggalLahir)

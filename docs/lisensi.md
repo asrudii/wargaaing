@@ -1,4 +1,4 @@
-# Lisensi eRTe
+# Lisensi Wargaaing
 
 **PolyForm Noncommercial License 1.0.0** — teks lengkap di `LICENSE`.
 Pemegang hak cipta: **PT Moga Inovasi Indonesia**.
@@ -11,7 +11,7 @@ Pemegang hak cipta: **PT Moga Inovasi Indonesia**.
 | Bantu kembangkan, kirim PR | ✅ (butuh CLA, lihat `CONTRIBUTING.md`) |
 | Pakai untuk kegiatan komersial apa pun | ❌ butuh lisensi komersial terpisah |
 | Tawarkan sebagai layanan hosted berbayar ke pihak lain | ❌ butuh lisensi komersial terpisah |
-| Pakai nama **eRTe** atau logo/mereknya | ❌ merek tidak ikut lisensi |
+| Pakai nama **Wargaaing** atau logo/mereknya | ❌ merek tidak ikut lisensi |
 
 ## Jujur soal istilah
 
